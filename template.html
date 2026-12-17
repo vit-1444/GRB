@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRB · Global Response Benchmark</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f4f6f8;--card:#fff;--ink:#142435;--mut:#57687a;--line:#dae2e7;--accent:#00756a;margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}
+body.dark{--bg:#0b141e;--card:#121f2c;--ink:#edf5fa;--mut:#adc0ce;--line:#304155;--accent:#63e0c3;color-scheme:dark}
+header,main,footer{width:min(1100px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}header,footer{padding:22px 0}header{border-bottom:1px solid var(--line)}b.logo{font:bold 26px monospace;letter-spacing:-2px}b.logo:before{content:"◢ ";color:var(--accent)}a,button,select,summary{color:var(--accent);cursor:pointer;font-weight:600;text-decoration:none}button,select{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 11px}a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:5px 0;line-height:1.3}h2{font-size:19px;margin:24px 0 12px}small,p,footer,th{color:var(--mut)}small{font:13px/1.6 monospace}section,article,details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px;overflow:auto;margin:12px 0}section{padding:0}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:13px}tr:last-child td{border:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.grid article{margin:0}strong{display:block;font-size:21px}main{padding:36px 0}blockquote{border-left:3px solid var(--accent);padding-left:14px;margin:16px 0;overflow-wrap:anywhere}meter{accent-color:var(--accent);width:70px}summary{padding:3px}footer{border-top:1px solid var(--line)}
+</style>
+<header><a href="#"><b class="logo">GRB</b></a><nav><a href="#method" id="method"></a><button id="lang"></button><button id="mode" aria-label="Theme">◐</button></nav></header>
+<main id="app"></main><footer><small>GLOBAL RESPONSE BENCHMARK</small><nav><a href="grb.json" download>JSON ↓</a><a href="models.csv" download id="models"></a><a href="events.csv" download id="events"></a></nav></footer>
+<script>
+const versions=__DATA__,current="__CURRENT__", $=id=>document.getElementById(id)
+let version=current,en=localStorage.grblang==='en'
+document.body.classList.toggle('dark',localStorage.grbtheme==='dark'||(!localStorage.grbtheme&&matchMedia('(prefers-color-scheme: dark)').matches))
+$('mode').onclick=()=>localStorage.grbtheme=document.body.classList.toggle('dark')?'dark':'light'
+$('lang').onclick=()=>{en=!en;localStorage.grblang=en?'en':'zh';render()}
+const t=(zh,eng)=>en?eng:zh,esc=x=>String(x??t('未知','Unknown')).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const link=(url,label)=>url&&url.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+label+' ↗</a>':''
+const table=(heads,rows)=>'<section><table><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></section>'
+function render(){
+document.documentElement.lang=en?'en':'zh'
+$('lang').textContent=t('English','中文')
+$('method').textContent=t('评分方法','Method')
+$('models').textContent=t('当前榜单','Current board')+' CSV ↓'
+$('events').textContent=t('当前事件','Current events')+' CSV ↓'
+const d=versions[version],r=d.rules,n=d.config.vendors.length,h=r.hours.at(-1)[0],id=location.hash.slice(1),m=d.models.find(x=>'m/'+encodeURIComponent(x.name)===id)
+const label=k=>esc(({mention:t('官方人员公开提及','Staff mention'),executive:t('高管公开评价','Executive comment'),analysis:t('专门技术分析','Technical analysis'),price:t('针对性调价','Targeted pricing'),unlock:t('开放付费功能','Paid feature unlocked'),model:t('发布竞争模型','Competing model'),strategy:t('调整研发战略','R&D strategy shift'),acknowledged:t('官方明确承认影响','Official acknowledgement'),direct:t('可靠直接证据','Direct evidence'),indirect:t('间接证据','Indirect evidence'),timing:t('仅时间接近','Timing alone'),pending:t('待审核','Pending'),approved:t('已通过','Approved'),rejected:t('已驳回','Rejected')})[k]??k)
+let s='<div class="row"><small>GRB / v'+esc(r.version)+' · '+h+' H</small><label>'+t('历史版本 ','Snapshot ')+'<select id="historySelect">'+[current,...Object.keys(versions).filter(x=>x!==current)].map(x=>'<option '+(version===x?'selected':'')+' value="'+x+'">'+(x===current?t('当前 ','Latest '):'')+x+'</option>').join('')+'</select></label></div>'
+if(id)s+='<p><a href="#">← '+t('总排行榜','Leaderboard')+'</a></p>'
+if(id==='method'){
+s+='<h1>'+$('method').textContent+'</h1><p>'+t('按事件发生时间计算。每家取窗口内已通过事件的最高分，求和后除以厂商数 × 最高基础分，再乘 100。','Use occurrence time. Sum each vendor’s best approved in-window score, divide by panel size × maximum base, then multiply by 100.')+'</p><article>'+t('事件分 = 基础分 × 时间权重 × 因果权重','Points = base × time × evidence')+'</article>'
+for(const [title,rows] of [[t('事件','Action'),Object.entries(r.base)],[t('时间','Time'),r.hours.map(([b,w],i)=>[(i?'('+r.hours[i-1][0]:'[0')+', '+b+'] h',w])],[t('因果证据','Causal evidence'),Object.entries(r.evidence)]])s+=table([title,t('分值或权重','Points or weight')],rows.map(([k,v])=>[label(k),v]))
+}else if(m){
+s+='<h1>'+esc(m.name)+'</h1><p>'+esc(m.released)+' · '+link(m.url,t('发布原帖','Launch'))+' '+link(m.reference,t('公告','News'))+'</p><strong>GRB '+esc(m.score)+' / 100</strong><h2>'+t('厂商分项','Vendor scores')+'</h2><div class="grid">'+d.config.vendors.map(v=>'<article>'+esc(v)+'<strong>'+esc(m.scores[v])+'</strong></article>').join('')+'</div><h2>'+t('反应时间轴','Response timeline')+'</h2>'
+const rows=d.events.filter(e=>e.model===m.name).sort((a,b)=>(a.hours??Infinity)-(b.hours??Infinity))
+if(!rows.length)s+=esc(null)
+if(rows.some(e=>e.url?.includes('7288591087751884800')))s+='<p>'+t('Yann LeCun 仅提及 DeepSeek，R1 关联来自 TechCrunch 报道。时间由 LinkedIn 活动编号推算。','Yann LeCun names DeepSeek only. TechCrunch links the comment to R1. Time estimated from the LinkedIn activity ID.')+'</p>'
+for(const e of rows)s+='<article><div class="row"><b>'+esc(e.vendor)+' · '+label(e.category)+'</b><small>'+label(e.status)+' · '+(e.hours==null?esc(null):e.hours.toFixed(2)+' h '+(e.hours>h||e.hours<0?t('窗口外','Outside window'):''))+'</small></div><p>'+t('发生 ','Occurred ')+esc(e.occurred)+'<br>'+t('发布 ','Published ')+esc(e.published)+'</p>'+label(e.evidence)+' · '+[e.base,e.time_weight,e.cause_weight].map(esc).join(' × ')+' = '+esc(e.points)+'<blockquote>'+esc(e.quote)+'</blockquote>'+link(e.url,t('原始证据','Original'))+'　'+link(e.reference,t('交叉核验','Cross-check'))+'</article>'
+}else{
+s+='<h1>'+t('全球反应排行榜','Global Response Benchmark')+'</h1><p>'+t('追踪中国模型发布后 '+h+' 小时内，'+n+' 家海外 AI 厂商的公开行动。','Public actions by '+n+' overseas AI companies within '+h+' hours of Chinese model releases.')+'</p>'
+s+=table(['#',t('模型','Model'),t('发布日','Release')+' UTC',t('已审核覆盖','Coverage'),'GRB / 100'],d.models.map((x,i)=>[x.score==null?'—':i+1,'<a href="#m/'+encodeURIComponent(x.name)+'">'+esc(x.name)+' →</a>',new Date(x.released).toISOString().slice(0,10),x.coverage+' / '+n,'<b>'+esc(x.score)+'</b>']))
+s+='<h2>'+t('证据记录','Evidence log')+'</h2>'+d.events.map(e=>'<article class="row"><a href="#m/'+encodeURIComponent(e.model)+'">'+esc(e.model)+' → '+esc(e.vendor)+'</a>'+label(e.category)+' · '+label(e.status)+'<small>'+esc(e.occurred)+'</small></article>').join('')
+}
+$('app').innerHTML=s+'<p>'+t('未知表示缺少窗口内已审核证据，不能推断厂商没有反应。覆盖不全时，分数仅为已核实下限。下载文件对应当前版本。','Unknown means insufficient approved evidence, not absence of response. Partial scores are verified lower bounds. Downloads use the latest snapshot.')+'</p>'
+$('historySelect').onchange=e=>{version=e.target.value;render()}
+}
+onhashchange=render;render()
+</script></html>

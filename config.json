@@ -1,0 +1,30 @@
+{
+  "rules": "1.0",
+  "domestic": [
+    "DeepSeek",
+    "阿里 Qwen",
+    "智谱 GLM",
+    "月之暗面 Kimi",
+    "MiniMax",
+    "字节跳动豆包"
+  ],
+  "vendors": [
+    "OpenAI",
+    "Anthropic",
+    "Google DeepMind",
+    "xAI",
+    "Meta AI",
+    "Mistral AI"
+  ],
+  "feeds": {
+    "OpenAI GitHub": "https://github.com/openai/openai-python/releases.atom",
+    "Anthropic GitHub": "https://github.com/anthropics/anthropic-sdk-python/releases.atom",
+    "Google GitHub": "https://github.com/googleapis/python-genai/releases.atom",
+    "xAI GitHub": "https://github.com/xai-org/xai-sdk-python/releases.atom",
+    "Meta GitHub": "https://github.com/meta-llama/llama-models/releases.atom",
+    "Mistral GitHub": "https://github.com/mistralai/client-python/releases.atom",
+    "OpenAI": "https://openai.com/news/rss.xml",
+    "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+    "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/"
+  }
+}

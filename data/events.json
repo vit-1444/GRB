@@ -1,0 +1,26 @@
+[
+  {
+    "model": "DeepSeek-R1",
+    "vendor": "Meta AI",
+    "occurred": "2025-01-24T16:18:50.794Z",
+    "published": "2025-01-24T16:18:50.794Z",
+    "url": "https://www.linkedin.com/posts/yann-lecun_to-people-who-see-the-performance-of-deepseek-activity-7288591087751884800-I3sN",
+    "reference": "https://techcrunch.com/2025/01/26/deepseek-gets-silicon-valley-talking/",
+    "quote": "To people who see the performance of DeepSeek and think: \"China is surpassing the US in AI.\"",
+    "category": "mention",
+    "evidence": "indirect",
+    "status": "pending"
+  },
+  {
+    "model": "DeepSeek-R1",
+    "vendor": "OpenAI",
+    "occurred": "2025-01-28T02:29:53.682Z",
+    "published": "2025-01-28T02:29:53.682Z",
+    "url": "https://x.com/sama/status/1884066337103962416",
+    "reference": "https://www.axios.com/2025/01/28/altman-deepseek-r1-ai-models-openai",
+    "quote": "deepseek's r1 is an impressive model",
+    "category": "executive",
+    "evidence": "direct",
+    "status": "pending"
+  }
+]

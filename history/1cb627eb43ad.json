@@ -1,0 +1,190 @@
+{
+  "created": "2026-12-17T03:07:51.041993+00:00",
+  "inputs": {
+    "config": {
+      "domestic": [
+        "DeepSeek",
+        "阿里 Qwen",
+        "智谱 GLM",
+        "月之暗面 Kimi",
+        "MiniMax",
+        "字节跳动豆包"
+      ],
+      "feeds": {
+        "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+        "OpenAI": "https://openai.com/news/rss.xml",
+        "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "rules": "1.0",
+      "vendors": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind",
+        "xAI",
+        "Meta AI",
+        "Mistral AI"
+      ]
+    },
+    "events": [
+      {
+        "category": "executive",
+        "evidence": "direct",
+        "model": "DeepSeek-R1",
+        "occurred": "2025-01-28T02:29:53.682Z",
+        "published": "2025-01-28T02:29:53.682Z",
+        "quote": "deepseek's r1 is an impressive model",
+        "reference": "https://www.axios.com/2025/01/28/altman-deepseek-r1-ai-models-openai",
+        "status": "pending",
+        "url": "https://x.com/sama/status/1884066337103962416",
+        "vendor": "OpenAI"
+      }
+    ],
+    "models": [
+      {
+        "aliases": [
+          "DeepSeek R1",
+          "DeepSeek’s R1",
+          "DeepSeek's R1"
+        ],
+        "name": "DeepSeek-R1",
+        "reference": "https://deepseek.com/en/news/deepseek-r1/",
+        "released": "2025-01-20T12:29:30.129Z",
+        "url": "https://x.com/deepseek_ai/status/1881318130334814301",
+        "vendor": "DeepSeek"
+      }
+    ],
+    "rules": {
+      "base": {
+        "analysis": 3,
+        "executive": 2,
+        "mention": 1,
+        "model": 8,
+        "price": 5,
+        "strategy": 10,
+        "unlock": 6
+      },
+      "evidence": {
+        "acknowledged": 1,
+        "direct": 0.7,
+        "indirect": 0.3,
+        "timing": 0
+      },
+      "hours": [
+        [
+          24,
+          1
+        ],
+        [
+          72,
+          0.8
+        ],
+        [
+          168,
+          0.6
+        ]
+      ],
+      "version": "1.0"
+    }
+  },
+  "result": {
+    "config": {
+      "domestic": [
+        "DeepSeek",
+        "阿里 Qwen",
+        "智谱 GLM",
+        "月之暗面 Kimi",
+        "MiniMax",
+        "字节跳动豆包"
+      ],
+      "feeds": {
+        "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+        "OpenAI": "https://openai.com/news/rss.xml",
+        "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "rules": "1.0",
+      "vendors": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind",
+        "xAI",
+        "Meta AI",
+        "Mistral AI"
+      ]
+    },
+    "events": [
+      {
+        "base": 2,
+        "category": "executive",
+        "cause_weight": 0.7,
+        "evidence": "direct",
+        "hours": 182.0065425,
+        "model": "DeepSeek-R1",
+        "occurred": "2025-01-28T02:29:53.682Z",
+        "points": 0.0,
+        "published": "2025-01-28T02:29:53.682Z",
+        "quote": "deepseek's r1 is an impressive model",
+        "reference": "https://www.axios.com/2025/01/28/altman-deepseek-r1-ai-models-openai",
+        "status": "pending",
+        "time_weight": 0,
+        "url": "https://x.com/sama/status/1884066337103962416",
+        "vendor": "OpenAI"
+      }
+    ],
+    "models": [
+      {
+        "aliases": [
+          "DeepSeek R1",
+          "DeepSeek’s R1",
+          "DeepSeek's R1"
+        ],
+        "coverage": 0,
+        "name": "DeepSeek-R1",
+        "reference": "https://deepseek.com/en/news/deepseek-r1/",
+        "released": "2025-01-20T12:29:30.129Z",
+        "score": null,
+        "scores": {
+          "Anthropic": null,
+          "Google DeepMind": null,
+          "Meta AI": null,
+          "Mistral AI": null,
+          "OpenAI": null,
+          "xAI": null
+        },
+        "url": "https://x.com/deepseek_ai/status/1881318130334814301",
+        "vendor": "DeepSeek"
+      }
+    ],
+    "rules": {
+      "base": {
+        "analysis": 3,
+        "executive": 2,
+        "mention": 1,
+        "model": 8,
+        "price": 5,
+        "strategy": 10,
+        "unlock": 6
+      },
+      "evidence": {
+        "acknowledged": 1,
+        "direct": 0.7,
+        "indirect": 0.3,
+        "timing": 0
+      },
+      "hours": [
+        [
+          24,
+          1
+        ],
+        [
+          72,
+          0.8
+        ],
+        [
+          168,
+          0.6
+        ]
+      ],
+      "version": "1.0"
+    }
+  }
+}

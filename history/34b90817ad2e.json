@@ -1,0 +1,231 @@
+{
+  "created": "2026-12-17T03:13:00.284956+00:00",
+  "inputs": {
+    "config": {
+      "domestic": [
+        "DeepSeek",
+        "阿里 Qwen",
+        "智谱 GLM",
+        "月之暗面 Kimi",
+        "MiniMax",
+        "字节跳动豆包"
+      ],
+      "feeds": {
+        "Anthropic GitHub": "https://github.com/anthropics/anthropic-sdk-python/releases.atom",
+        "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+        "Google GitHub": "https://github.com/googleapis/python-genai/releases.atom",
+        "Meta GitHub": "https://github.com/meta-llama/llama-models/releases.atom",
+        "Mistral GitHub": "https://github.com/mistralai/client-python/releases.atom",
+        "OpenAI": "https://openai.com/news/rss.xml",
+        "OpenAI GitHub": "https://github.com/openai/openai-python/releases.atom",
+        "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "xAI GitHub": "https://github.com/xai-org/xai-sdk-python/releases.atom"
+      },
+      "rules": "1.0",
+      "vendors": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind",
+        "xAI",
+        "Meta AI",
+        "Mistral AI"
+      ]
+    },
+    "events": [
+      {
+        "category": "mention",
+        "evidence": "indirect",
+        "model": "DeepSeek-R1",
+        "occurred": "2025-01-24T16:18:50.794Z",
+        "published": "2025-01-24T16:18:50.794Z",
+        "quote": "To people who see the performance of DeepSeek and think: \"China is surpassing the US in AI.\"",
+        "reference": "https://techcrunch.com/2025/01/26/deepseek-gets-silicon-valley-talking/",
+        "status": "pending",
+        "url": "https://www.linkedin.com/posts/yann-lecun_to-people-who-see-the-performance-of-deepseek-activity-7288591087751884800-I3sN",
+        "vendor": "Meta AI"
+      },
+      {
+        "category": "executive",
+        "evidence": "direct",
+        "model": "DeepSeek-R1",
+        "occurred": "2025-01-28T02:29:53.682Z",
+        "published": "2025-01-28T02:29:53.682Z",
+        "quote": "deepseek's r1 is an impressive model",
+        "reference": "https://www.axios.com/2025/01/28/altman-deepseek-r1-ai-models-openai",
+        "status": "pending",
+        "url": "https://x.com/sama/status/1884066337103962416",
+        "vendor": "OpenAI"
+      }
+    ],
+    "models": [
+      {
+        "aliases": [
+          "DeepSeek R1",
+          "DeepSeek’s R1",
+          "DeepSeek's R1"
+        ],
+        "name": "DeepSeek-R1",
+        "reference": "https://deepseek.com/en/news/deepseek-r1/",
+        "released": "2025-01-20T12:29:30.129Z",
+        "url": "https://x.com/deepseek_ai/status/1881318130334814301",
+        "vendor": "DeepSeek"
+      }
+    ],
+    "rules": {
+      "base": {
+        "analysis": 3,
+        "executive": 2,
+        "mention": 1,
+        "model": 8,
+        "price": 5,
+        "strategy": 10,
+        "unlock": 6
+      },
+      "evidence": {
+        "acknowledged": 1,
+        "direct": 0.7,
+        "indirect": 0.3,
+        "timing": 0
+      },
+      "hours": [
+        [
+          24,
+          1
+        ],
+        [
+          72,
+          0.8
+        ],
+        [
+          168,
+          0.6
+        ]
+      ],
+      "version": "1.0"
+    }
+  },
+  "result": {
+    "config": {
+      "domestic": [
+        "DeepSeek",
+        "阿里 Qwen",
+        "智谱 GLM",
+        "月之暗面 Kimi",
+        "MiniMax",
+        "字节跳动豆包"
+      ],
+      "feeds": {
+        "Anthropic GitHub": "https://github.com/anthropics/anthropic-sdk-python/releases.atom",
+        "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+        "Google GitHub": "https://github.com/googleapis/python-genai/releases.atom",
+        "Meta GitHub": "https://github.com/meta-llama/llama-models/releases.atom",
+        "Mistral GitHub": "https://github.com/mistralai/client-python/releases.atom",
+        "OpenAI": "https://openai.com/news/rss.xml",
+        "OpenAI GitHub": "https://github.com/openai/openai-python/releases.atom",
+        "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "xAI GitHub": "https://github.com/xai-org/xai-sdk-python/releases.atom"
+      },
+      "rules": "1.0",
+      "vendors": [
+        "OpenAI",
+        "Anthropic",
+        "Google DeepMind",
+        "xAI",
+        "Meta AI",
+        "Mistral AI"
+      ]
+    },
+    "events": [
+      {
+        "base": 1,
+        "category": "mention",
+        "cause_weight": 0.3,
+        "evidence": "indirect",
+        "hours": 99.82240694444444,
+        "model": "DeepSeek-R1",
+        "occurred": "2025-01-24T16:18:50.794Z",
+        "points": 0.18,
+        "published": "2025-01-24T16:18:50.794Z",
+        "quote": "To people who see the performance of DeepSeek and think: \"China is surpassing the US in AI.\"",
+        "reference": "https://techcrunch.com/2025/01/26/deepseek-gets-silicon-valley-talking/",
+        "status": "pending",
+        "time_weight": 0.6,
+        "url": "https://www.linkedin.com/posts/yann-lecun_to-people-who-see-the-performance-of-deepseek-activity-7288591087751884800-I3sN",
+        "vendor": "Meta AI"
+      },
+      {
+        "base": 2,
+        "category": "executive",
+        "cause_weight": 0.7,
+        "evidence": "direct",
+        "hours": 182.0065425,
+        "model": "DeepSeek-R1",
+        "occurred": "2025-01-28T02:29:53.682Z",
+        "points": 0.0,
+        "published": "2025-01-28T02:29:53.682Z",
+        "quote": "deepseek's r1 is an impressive model",
+        "reference": "https://www.axios.com/2025/01/28/altman-deepseek-r1-ai-models-openai",
+        "status": "pending",
+        "time_weight": 0,
+        "url": "https://x.com/sama/status/1884066337103962416",
+        "vendor": "OpenAI"
+      }
+    ],
+    "models": [
+      {
+        "aliases": [
+          "DeepSeek R1",
+          "DeepSeek’s R1",
+          "DeepSeek's R1"
+        ],
+        "coverage": 0,
+        "name": "DeepSeek-R1",
+        "reference": "https://deepseek.com/en/news/deepseek-r1/",
+        "released": "2025-01-20T12:29:30.129Z",
+        "score": null,
+        "scores": {
+          "Anthropic": null,
+          "Google DeepMind": null,
+          "Meta AI": null,
+          "Mistral AI": null,
+          "OpenAI": null,
+          "xAI": null
+        },
+        "url": "https://x.com/deepseek_ai/status/1881318130334814301",
+        "vendor": "DeepSeek"
+      }
+    ],
+    "rules": {
+      "base": {
+        "analysis": 3,
+        "executive": 2,
+        "mention": 1,
+        "model": 8,
+        "price": 5,
+        "strategy": 10,
+        "unlock": 6
+      },
+      "evidence": {
+        "acknowledged": 1,
+        "direct": 0.7,
+        "indirect": 0.3,
+        "timing": 0
+      },
+      "hours": [
+        [
+          24,
+          1
+        ],
+        [
+          72,
+          0.8
+        ],
+        [
+          168,
+          0.6
+        ]
+      ],
+      "version": "1.0"
+    }
+  }
+}

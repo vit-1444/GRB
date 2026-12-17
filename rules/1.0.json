@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "hours": [
+    [
+      24,
+      1
+    ],
+    [
+      72,
+      0.8
+    ],
+    [
+      168,
+      0.6
+    ]
+  ],
+  "base": {
+    "mention": 1,
+    "executive": 2,
+    "analysis": 3,
+    "price": 5,
+    "unlock": 6,
+    "model": 8,
+    "strategy": 10
+  },
+  "evidence": {
+    "acknowledged": 1,
+    "direct": 0.7,
+    "indirect": 0.3,
+    "timing": 0
+  }
+}
