@@ -1,11 +1,16 @@
 """Discover leads only. No inference about actions or causality."""
 from email.utils import parsedate_to_datetime
+from gzip import GzipFile
+from io import BytesIO
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from grb import read, dump, Path, source, instant
 
 
 def parse(xml, publisher, models):
+    if xml.startswith(b"\x1f\x8b"):
+        with GzipFile(fileobj=BytesIO(xml)) as stream:
+            xml = stream.read(4000001)
     if len(xml)>4000000 or b"<!DOCTYPE" in xml.upper():
         raise ValueError("Invalid feed")
     root = ET.fromstring(xml)

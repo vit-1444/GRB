@@ -4,6 +4,11 @@ from collect import parse
 
 
 class Benchmark(unittest.TestCase):
+    def test_gzip(self):
+        import gzip
+        xml = b"<rss><item><title>test</title><link>https://example.org</link></item></rss>"
+        self.assertEqual(len(list(parse(gzip.compress(xml),"sample",self.d["models"]))),1)
+
     def test_atom(self):
         xml = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Release</title><link href="https://example.org"/><content>test</content></entry></feed>'
         self.assertEqual(len(list(parse(xml,"sample",self.d["models"]))),1)
